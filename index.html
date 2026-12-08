@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ShopEase is a responsive online store. Browse products, search, filter, save favourites and check out." />
+    <meta name="theme-color" content="#4f46e5" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>ShopEase | Online Store</title>
+    <!-- Apply the saved theme before React loads to avoid a light/dark flash -->
+    <script>
+      try {
+        var saved = JSON.parse(localStorage.getItem('shopease.theme'));
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Please enable JavaScript to use ShopEase.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
